@@ -1,4 +1,4 @@
-/* Global background music: loop, toggle, pause while any video plays */
+/* Background music for the single-shell prototype: survives page swaps */
 (function(){
   var audio=document.getElementById('siaBgm');
   var btn=document.getElementById('siaBgmBtn');
@@ -21,18 +21,33 @@
     if(p&&p.then){
       p.then(function(){started=true;setIcon(true);})
        .catch(function(){setIcon(false);});
-    }else{
-      started=true;setIcon(true);
-    }
+    }else{started=true;setIcon(true);}
   }
-  function pauseMusic(){
-    audio.pause();
-    setIcon(false);
+  function pauseMusic(){audio.pause();setIcon(false);}
+
+  function bindVideos(){
+    Array.prototype.forEach.call(document.querySelectorAll('video'),function(v){
+      if(v.dataset.siaBgmBound) return;
+      v.dataset.siaBgmBound='1';
+      v.addEventListener('play',function(){
+        blockedByVideo=true;
+        audio.pause();
+        setIcon(false);
+      });
+      v.addEventListener('pause',function(){
+        blockedByVideo=false;
+        if(userWants) tryPlay();
+      });
+      v.addEventListener('ended',function(){
+        blockedByVideo=false;
+        if(userWants) tryPlay();
+      });
+    });
   }
 
   tryPlay();
+  bindVideos();
 
-  /* Browsers block autoplay with sound: start on the first real interaction. */
   function firstInteraction(e){
     if(btn.contains(e.target)) return;
     if(!started&&userWants&&!blockedByVideo) tryPlay();
@@ -47,20 +62,9 @@
     if(userWants) tryPlay(); else pauseMusic();
   });
 
-  /* Pause music whenever a video plays; resume when it pauses or ends. */
-  Array.prototype.forEach.call(document.querySelectorAll('video'),function(v){
-    v.addEventListener('play',function(){
-      blockedByVideo=true;
-      audio.pause();
-      setIcon(false);
-    });
-    v.addEventListener('pause',function(){
-      blockedByVideo=false;
-      if(userWants) tryPlay();
-    });
-    v.addEventListener('ended',function(){
-      blockedByVideo=false;
-      if(userWants) tryPlay();
-    });
+  document.addEventListener('sia:pagechange',function(){
+    blockedByVideo=false;
+    bindVideos();
+    if(userWants) tryPlay();
   });
 })();

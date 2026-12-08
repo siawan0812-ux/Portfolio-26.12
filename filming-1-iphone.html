@@ -2,35 +2,18 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sia's Portfolio</title>
-<link rel="stylesheet" href="styles-v3.css">
-<link rel="stylesheet" href="bgm.css">
 </head>
-<body class="iphone-page">
-<main class="stage iphone" aria-label="iPhone 18 Pro - 13">
-  <img class="bg" src="images-1.5x/iphone/iPhone 18 Pro - 13.webp" alt="iPhone 18 Pro - 13 设计稿">
-  <a class="hot" href="about-iphone.html" aria-label="About me 关于我" title="About me 关于我" style="left:56.4011%;top:67.6126%;width:37.9073%;height:7.5664%;"></a>
-  <a class="hot" href="campaign-1-iphone.html" aria-label="Campaign 活动策划" title="Campaign 活动策划" style="left:58.2255%;top:70.2731%;width:37.9073%;height:7.5664%;"></a>
-  <a class="hot" href="design-1-iphone.html" aria-label="Design 视觉设计" title="Design 视觉设计" style="left:60.0535%;top:72.7791%;width:39.2734%;height:7.7424%;"></a>
-  <a class="hot" href="operation-1-iphone.html" aria-label="Operation 运营产出" title="Operation 运营产出" style="left:63.7025%;top:78.1001%;width:39.2734%;height:7.7424%;"></a>
-  <a class="hot" href="contact-iphone.html" aria-label="Contact me 和我聊聊" title="Contact me 和我聊聊" style="left:65.4001%;top:80.5702%;width:39.2734%;height:7.7424%;"></a>
-  <a class="hot" href="design-3-iphone.html" aria-label="Rectangle 34" title="Rectangle 34" style="left:4.9751%;top:30.8924%;width:29.6020%;height:24.5995%;"></a>
-  <a class="hot" href="filming-2-iphone.html" aria-label="Rectangle 35" title="Rectangle 35" style="left:65.4229%;top:30.7780%;width:29.6020%;height:24.5995%;"></a>
-</main>
+<body>
 <script>
 (function(){
-  var q=window.location.search||'';
-  document.querySelectorAll('a.hot').forEach(function(a){
-    var h=a.getAttribute('href');
-    if(h&&h.indexOf('?')===-1&&q)a.setAttribute('href',h+q);
-  });
+  var p=new URLSearchParams(location.search);
+  p.set('v','iphone');
+  var q=p.toString();
+  location.replace('index.html'+(q?'?'+q:'')+'#filming-1');
 })();
 </script>
-<audio id="siaBgm" src="assets/bgm.mp3" loop preload="auto"></audio>
-<button id="siaBgmBtn" type="button" aria-label="关闭背景音乐">
-  <img id="siaBgmIcon" src="assets/music-on.png" alt="">
-</button>
-<script src="bgm.js"></script>
+<noscript><a href="index.html?v=iphone#filming-1">Sia's Portfolio</a></noscript>
 </body>
 </html>
