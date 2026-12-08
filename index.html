@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siss Portfolio</title>
+<script>
+(function(){
+  var q=window.location.search||'';
+  var mobile=/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)||window.innerWidth<700;
+  var target=(mobile?'index-iphone.html':'index-desktop.html')+q;
+  location.replace(target);
+})();
+</script></head><body>正在跳转…</body></html>

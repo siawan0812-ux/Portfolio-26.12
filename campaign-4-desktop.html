@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Desktop - 6</title>
+<link rel="stylesheet" href="styles-v3.css">
+</head>
+<body>
+<main class="stage desktop" aria-label="Desktop - 6">
+  <img class="bg" src="images-1.5x/desktop/Desktop - 6.webp" alt="Desktop - 6 设计稿">
+  <a class="hot" href="campaign-5-desktop.html" aria-label="Component 1" title="Component 1" style="left:85.0521%;top:49.0741%;width:8.6979%;height:6.5741%;"></a>
+  <a class="hot" href="about-desktop.html" aria-label="About me 关于我" title="About me 关于我" style="left:85.2785%;top:78.1576%;width:11.0789%;height:7.0826%;"></a>
+  <a class="hot" href="campaign-1-desktop.html" aria-label="Campaign 活动策划" title="Campaign 活动策划" style="left:85.6752%;top:81.2137%;width:11.0789%;height:7.0826%;"></a>
+  <a class="hot" href="design-1-desktop.html" aria-label="Design 视觉设计" title="Design 视觉设计" style="left:86.0719%;top:84.1522%;width:11.4837%;height:7.2243%;"></a>
+  <a class="hot" href="filming-1-desktop.html" aria-label="Filming 视频制作" title="Filming 视频制作" style="left:86.4686%;top:87.3258%;width:11.4837%;height:7.2243%;"></a>
+  <a class="hot" href="operation-1-desktop.html" aria-label="Operation 运营产出" title="Operation 运营产出" style="left:86.8653%;top:90.2643%;width:11.4837%;height:7.2243%;"></a>
+  <a class="hot" href="contact-desktop.html" aria-label="Contact me 和我聊聊" title="Contact me 和我聊聊" style="left:87.2346%;top:93.1018%;width:11.4837%;height:7.2243%;"></a>
+  <a class="hot" href="campaign-3-desktop.html" aria-label="Component 2" title="Component 2" style="left:6.0938%;top:49.0741%;width:8.6979%;height:6.5741%;"></a>
+</main>
+<script>
+(function(){
+  var q=window.location.search||'';
+  document.querySelectorAll('a.hot').forEach(function(a){
+    var h=a.getAttribute('href');
+    if(h&&h.indexOf('?')===-1&&q)a.setAttribute('href',h+q);
+  });
+})();
+</script>
+</body>
+</html>
