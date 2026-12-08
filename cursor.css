@@ -1,0 +1,6 @@
+/* Star image cursor — desktop only */
+@media (pointer:fine){
+  html,body,a.hot,video{
+    cursor:url("assets/cursor-star.png") 28 26, auto !important;
+  }
+}
