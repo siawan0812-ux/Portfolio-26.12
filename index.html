@@ -9,7 +9,7 @@
 <script>
 /* ===== CDN 开关：想切回本地直连（Netlify/GitHub 自带），把 true 改成 false 即可 ===== */
 window.SIA_USE_CDN = true;
-window.SIA_CDN_BASE = 'https://cdn.jsdelivr.net/gh/siawan0812-ux/Portfolio-26.12@main/';
+window.SIA_CDN_BASE = 'https://gcore.jsdelivr.net/gh/siawan0812-ux/Portfolio-26.12@main/';
 /* 相对路径 -> 实际 URL；encodeURI 自动把文件名里的空格转成 %20 */
 window.SIA_ASSET = function(p){
   return (window.SIA_USE_CDN ? window.SIA_CDN_BASE : '') + encodeURI(p);
