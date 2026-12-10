@@ -19,6 +19,7 @@
     return s||D[version].start;
   }
 
+  // On-demand only: prefetch the pages reachable from the current page's hotspots.
   function preload(page){
     if(!page) return;
     page.hots.forEach(function(h){
@@ -27,14 +28,6 @@
         preloaded[p.img]=1;
         var im=new Image(); im.src=p.img;
       }
-    });
-  }
-
-  function preloadAll(){
-    var pages=D[version].pages;
-    Object.keys(pages).forEach(function(k){
-      var im=pages[k].img;
-      if(im&&!preloaded[im]){ preloaded[im]=1; new Image().src=im; }
     });
   }
 
@@ -57,5 +50,4 @@
 
   window.addEventListener('hashchange',render);
   render();
-  window.setTimeout(preloadAll,1200);
 })();
