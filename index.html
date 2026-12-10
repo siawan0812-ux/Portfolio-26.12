@@ -4,6 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Sia's Portfolio</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<script>
+/* Preload the correct cover before data.js/app.js load, so the image download
+   starts in parallel with JS instead of waiting for the renderer. */
+(function(){
+  var q=new URLSearchParams(location.search).get('v');
+  var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||innerWidth<700;
+  var v=(q==='desktop'||q==='iphone')?q:(mob?'iphone':'desktop');
+  var s=(location.hash||'').replace(/^#/,'')||'index';
+  var M={index:1,about:2,'campaign-1':3,'campaign-2':4,'campaign-3':5,'campaign-4':6,'campaign-5':7,'campaign-6':8,'campaign-7':9,'design-1':10,'design-2':11,'design-3':12,'filming-1':13,'filming-2':14,'filming-3':15,'filming-4':16,'operation-1':17,'operation-2':18,'operation-3':19,'operation-4':20,'operation-5':21,'operation-6':22,contact:23};
+  var n=M[s]||1;
+  var url=v==='iphone'
+    ?'images-1.5x/iphone/iPhone 18 Pro - '+n+'.webp'
+    :'images-1.5x/desktop/Desktop - '+n+'.webp';
+  var l=document.createElement('link');
+  l.rel='preload'; l.as='image'; l.href=url;
+  document.head.appendChild(l);
+})();
+</script>
 <link rel="stylesheet" href="styles-v3.css">
 <link rel="stylesheet" href="cursor.css">
 </head>
