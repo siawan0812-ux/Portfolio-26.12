@@ -4,6 +4,9 @@
   var stage=document.getElementById('stage');
   if(!D||!stage) return;
 
+  // Resolve a relative asset path through the CDN switch defined in index.html.
+  function asset(p){ return window.SIA_ASSET ? window.SIA_ASSET(p) : p; }
+
   var params=new URLSearchParams(location.search);
   var v=params.get('v');
   var mobile=/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)||window.innerWidth<700;
@@ -28,7 +31,7 @@
       var p=D[version].pages[h.to];
       if(p&&p.img&&!preloaded[p.img]){
         preloaded[p.img]=1;
-        var im=new Image(); im.src=p.img;
+        var im=new Image(); im.src=asset(p.img);
       }
     });
   }
@@ -37,12 +40,12 @@
     var el=document.createElement('div');
     el.className='page-layer';
     el.setAttribute('data-slug',key);
-    var out='<img class="bg" src="'+page.img+'" alt="'+page.alt+'">';
+    var out='<img class="bg" src="'+asset(page.img)+'" alt="'+page.alt+'">';
     page.hots.forEach(function(h){
       out+='<a class="hot" href="#'+h.to+'" aria-label="'+h.label+'" title="'+h.label+'" style="'+h.style+'"></a>';
     });
     page.videos.forEach(function(v){
-      out+='<video class="inset-video" src="'+v.src+'" poster="'+v.poster+'" style="'+v.style+'" controls playsinline preload="metadata"></video>';
+      out+='<video class="inset-video" src="'+asset(v.src)+'" poster="'+asset(v.poster)+'" style="'+v.style+'" controls playsinline preload="metadata"></video>';
     });
     el.innerHTML=out;
     return el;
