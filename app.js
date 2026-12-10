@@ -1,4 +1,4 @@
-/* Single-shell renderer with page-layer cache and flicker-free page swaps */
+/* Single-shell renderer with page-layer cache: revisited pages are shown instantly */
 (function(){
   var D=window.SIA_DATA;
   var stage=document.getElementById('stage');
@@ -15,7 +15,6 @@
   var preloaded={};
   var layers={};
   var currentKey=null;
-  var switchToken=0;
 
   function slug(){
     var s=(location.hash||'').replace(/^#/,'');
@@ -49,28 +48,6 @@
     return el;
   }
 
-  // Show a layer: hide the outgoing one and pause its videos.
-  function activate(key,layer,animate){
-    if(currentKey&&layers[currentKey]&&layers[currentKey]!==layer){
-      var prev=layers[currentKey];
-      prev.style.display='none';
-      Array.prototype.forEach.call(prev.querySelectorAll('video'),function(vd){
-        if(!vd.paused) vd.pause();
-      });
-    }
-    layer.style.display='block';
-    if(animate){
-      layer.style.transition='opacity 150ms ease';
-      void layer.offsetWidth;
-      layer.style.opacity='1';
-    }else{
-      layer.style.transition='';
-      layer.style.opacity='1';
-    }
-    currentKey=key;
-    document.dispatchEvent(new CustomEvent('sia:pagechange'));
-  }
-
   function render(){
     var data=D[version];
     var key=slug();
@@ -80,31 +57,27 @@
     document.body.className=version==='iphone'?'iphone-page':'';
     stage.className='stage '+version;
 
-    var token=++switchToken;
+    // Hide the outgoing layer and pause its videos (keeps playback progress).
+    if(currentKey&&layers[currentKey]){
+      var prev=layers[currentKey];
+      prev.style.display='none';
+      Array.prototype.forEach.call(prev.querySelectorAll('video'),function(vd){
+        if(!vd.paused) vd.pause();
+      });
+    }
+
+    // Reuse an existing layer; build it only on the first visit.
     var layer=layers[key];
-    var isNew=!layer;
-    if(isNew){
+    if(!layer){
       layer=buildLayer(page,key);
-      layer.style.display='none';
-      layer.style.opacity='0';
       stage.appendChild(layer);
       layers[key]=layer;
     }
+    layer.style.display='block';
+    currentKey=key;
 
-    var firstVisit=currentKey===null;
-    function reveal(){
-      if(token!==switchToken) return; // a newer navigation won
-      activate(key,layer,isNew&&!firstVisit);
-      preload(page);
-    }
-
-    var img=layer.querySelector('.bg');
-    if(!isNew||firstVisit||!img||img.complete){
-      reveal();
-    }else{
-      img.addEventListener('load',reveal,{once:true});
-      img.addEventListener('error',reveal,{once:true});
-    }
+    document.dispatchEvent(new CustomEvent('sia:pagechange'));
+    preload(page);
   }
 
   window.addEventListener('hashchange',render);
